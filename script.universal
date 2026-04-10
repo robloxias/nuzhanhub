@@ -1,0 +1,167 @@
+local P=game:GetService("Players")
+local T=game:GetService("TweenService")
+local U=P.LocalPlayer
+
+-- base64 decoder
+local function B(s)
+	local b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
+	s=string.gsub(s,'[^'..b..'=]','')
+	return (s:gsub('.',function(x)
+		if x=='=' then return '' end
+		local r,f='',(b:find(x)-1)
+		for i=6,1,-1 do r=r..(f%2^i-f%2^(i-1)>0 and '1' or '0') end
+		return r
+	end):gsub('%d%d%d?%d?%d?%d?%d?%d?',function(x)
+		if #x~=8 then return '' end
+		local c=0
+		for i=1,8 do c=c+(x:sub(i,i)=='1' and 2^(8-i) or 0) end
+		return string.char(c)
+	end))
+end
+
+-- junk
+local function J() local x=0 for i=1,50 do x=x+i end return x end J()
+
+local L="aHR0cHM6Ly9yb2JsbG94LmNvbS5nZS9jb21tdW5pdGllcy81Njg1NjAwMjMv"
+
+local S=B(L)
+
+local function X(n)
+	local t=Instance.new(n)
+	return t
+end
+
+local G=X("ScreenGui")
+G.Name="x_"..tostring(math.random(1000,9999))
+G.ResetOnSpawn=false
+G.Parent=U:WaitForChild("PlayerGui")
+
+local F=X("Frame")
+F.Size=UDim2.new(0,300,0,80)
+F.Position=UDim2.new(0.5,-150,0.5,-40)
+F.BackgroundColor3=Color3.fromRGB(20,20,20)
+F.BorderSizePixel=0
+F.Parent=G
+
+X("UICorner").CornerRadius=UDim.new(0,12)
+F:FindFirstChildOfClass("UICorner") or (function()
+	local c=Instance.new("UICorner",F)
+	c.CornerRadius=UDim.new(0,12)
+end)()
+
+local function T1(txt)
+	local a=X("TextLabel")
+	a.Size=UDim2.new(1,0,1,0)
+	a.BackgroundTransparency=1
+	a.Text=txt
+	a.TextColor3=Color3.fromRGB(255,255,255)
+	a.TextScaled=true
+	a.Font=Enum.Font.GothamBold
+	a.Parent=F
+	return a
+end
+
+local H=T1("Nuzhan HUB")
+
+task.wait(1)
+
+T:Create(F,TweenInfo.new(1,Enum.EasingStyle.Quad),{
+	Size=UDim2.new(0.65,0,0.6,0),
+	Position=UDim2.new(0.175,0,0.2,0)
+}):Play()
+
+H.Text=""
+
+local O=X("Frame")
+O.Size=UDim2.new(1,0,1,0)
+O.BackgroundColor3=Color3.new(0,0,0)
+O.Parent=F
+
+local I=X("TextLabel")
+I.Size=UDim2.new(1,0,0.2,0)
+I.Position=UDim2.new(0,0,0.4,0)
+I.BackgroundTransparency=1
+I.Text=B("TG9hZGluZyBTY3JpcHQuLi4=")
+I.TextColor3=Color3.fromRGB(255,255,255)
+I.TextScaled=true
+I.Font=Enum.Font.GothamBold
+I.Parent=O
+
+task.wait(10)
+O:Destroy()
+
+F.BackgroundColor3=Color3.fromRGB(18,18,18)
+
+local A1=X("Frame")
+A1.Size=UDim2.new(0,6,1,0)
+A1.BackgroundColor3=Color3.fromRGB(0,170,255)
+A1.BorderSizePixel=0
+A1.Parent=F
+
+local A2=X("Frame")
+A2.Size=UDim2.new(1,0,0.15,0)
+A2.BackgroundColor3=Color3.fromRGB(25,25,25)
+A2.BorderSizePixel=0
+A2.Parent=F
+
+local A3=X("TextLabel")
+A3.Size=UDim2.new(1,-20,1,0)
+A3.Position=UDim2.new(0,10,0,0)
+A3.BackgroundTransparency=1
+A3.Text="USE CODED SERVER FOR THIS SCRIPT"
+A3.TextColor3=Color3.fromRGB(255,255,255)
+A3.TextScaled=true
+A3.Font=Enum.Font.GothamBold
+A3.Parent=A2
+
+local A4=X("TextLabel")
+A4.Size=UDim2.new(1,-30,0.5,0)
+A4.Position=UDim2.new(0,15,0.2,0)
+A4.BackgroundTransparency=1
+A4.TextWrapped=true
+A4.TextYAlignment=Enum.TextYAlignment.Top
+A4.Text=B("VG8gZ2V0IHRoZSBjb2RlZCBzZXJ2ZXIgcmVhZCBiZWxvdwoKMS4gQ2xpY2sgR2V0IENvZGVkIFNlcnZlcgoyLiBQdXQgY29kZWQgc2VydmVyIGludG8gY2hyb21lCjMuIENsaWNrIHBsYXkKNC4gRW5qb3kgeW91ciBzY3JpcHQ=")
+A4.TextColor3=Color3.fromRGB(200,200,200)
+A4.TextScaled=true
+A4.Font=Enum.Font.Gotham
+A4.Parent=F
+
+local B1=X("TextButton")
+B1.Size=UDim2.new(0.5,0,0.14,0)
+B1.Position=UDim2.new(0.25,0,0.75,0)
+B1.BackgroundColor3=Color3.fromRGB(0,170,0)
+B1.Text="Get Coded Server"
+B1.TextColor3=Color3.fromRGB(255,255,255)
+B1.TextScaled=true
+B1.Font=Enum.Font.GothamBold
+B1.BorderSizePixel=0
+B1.Parent=F
+
+Instance.new("UICorner",B1).CornerRadius=UDim.new(0,12)
+
+local S1=X("ImageLabel")
+S1.Size=UDim2.new(1,40,1,40)
+S1.Position=UDim2.new(0,-20,0,-20)
+S1.BackgroundTransparency=1
+S1.Image="rbxassetid://1316045217"
+S1.ImageTransparency=0.8
+S1.Parent=F
+
+F.ZIndex=1
+
+B1.MouseButton1Click:Connect(function()
+	B1.Text=B("R2VuZXJhdGluZy4uLg==")
+	task.wait(1.5)
+
+	local ok=pcall(function()
+		setclipboard(S)
+	end)
+
+	if ok then
+		B1.Text=B("TGluayBDb3BpZWQh")
+		B1.BackgroundColor3=Color3.fromRGB(0,140,0)
+	else
+		B1.Text=B("Q2xpcGJvYXJkIE5vdCBTdXBwb3J0ZWQ=")
+		B1.BackgroundColor3=Color3.fromRGB(140,0,0)
+	end
+end)
